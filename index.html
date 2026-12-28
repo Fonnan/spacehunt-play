@@ -42,6 +42,17 @@ nav svg{display:block;margin:auto auto 4px;width:25px;height:25px}nav button:hov
 [hidden]{display:none!important}
 @media(min-aspect-ratio: 1/1){main{max-width:none;padding:18px;align-items:flex-start}header,footer{width:min(380px,42vw)}footer{align-self:flex-end}.sheet{max-height:calc(100dvh - 144px)}#toast{top:12px;left:auto;right:12px;transform:none;max-width:40vw}}
 @media(max-height:520px){main{padding:8px 12px;flex-direction:row;align-items:flex-start}header,footer{width:42vw}.sheet{max-height:calc(100dvh - 100px)}#status{display:none}#toast{top:auto;bottom:12px;left:8px;right:auto}nav button{font-size:10px}}
+
+.sheet.science{max-height:calc(100dvh - 244px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.science article small{color:var(--gold);font-size:11px;letter-spacing:1px}
+.science article p{margin:4px 0 8px;font-size:14px}
+.scope{display:block;width:100%;height:auto;border-radius:12px;background:#081c30;margin-bottom:10px}
+.science .hint{color:#def0f5;font-size:14px;margin:6px 2px 10px}
+.dials{display:flex;gap:6px;margin:8px 0}
+.dials button{flex:1;background:#234960;border-radius:12px;min-height:44px;font-size:13px}
+.dials button[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+@media(max-height:650px) and (orientation:portrait){main:has(.science:not([hidden])) #goal{display:none}.sheet.science{max-height:calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.science article p,.science .hint{font-size:13px}.science .heading{font-size:17px;padding-bottom:2px}}
+@media(min-aspect-ratio:1/1){.sheet.science{max-height:calc(100dvh - 116px)}}
 </style></head>
 <body><canvas id="sea" aria-label="Skarvik island. Drag to move, pinch to zoom and twist to rotate."></canvas>
 <main><header><div class="bar"><button id="stats" aria-label="Agency finances"></button><button id="tools" aria-label="Settings and saves"></button></div>
