@@ -1,4 +1,4 @@
-const version='skarvik-10d06452bcd4',files=["index.html","game.js","island.json","app.webmanifest","icon.png","small.png"]
+const version='skarvik-cc7713abab88',files=["index.html","game.js","island.json","app.webmanifest","icon.png","small.png"]
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files.map(f=>new Request('./'+f,{cache:'reload'}))))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('skarvik-')&&key!==version)await caches.delete(key)
