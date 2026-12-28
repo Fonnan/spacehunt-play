@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10283d"><meta name="description" content="Restore a Swedish island research station, launch your first rocket and follow a signal beyond the solar system.">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<title>SpaceHunt · Skarvik</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#10283d;--mint:#78e8c0;--gold:#ffcd54;--ice:#fff8e8;--orange:#ff732e}
+body{margin:0;background:#0a4159;color:var(--ice);font:600 15px/1.35 system-ui,sans-serif;overflow:hidden;user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+main{position:fixed;inset:0;margin:auto;max-width:480px;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+header,footer{display:grid;gap:8px}button,.sheet{pointer-events:auto}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:none;touch-action:manipulation;transition:transform .15s,background .2s}
+button:active{transform:scale(.96)}button:focus-visible{outline:3px solid var(--orange)}
+.bar,nav,.sheet,#goal,#status,#tools{border-radius:20px;box-shadow:0 6px 20px #08283b36,0 2px 0 #0318282e;background:var(--ink)}
+.bar,nav,#status,#goal,.heading,.row,.controls{display:flex;align-items:center;gap:8px}
+.bar{padding:0 6px 0 14px;height:50px;justify-content:space-between;pointer-events:auto}
+#stats{display:flex;align-items:center;justify-content:space-between;flex:1;padding:0;gap:6px;font-size:clamp(13px,3.8vw,16px);font-weight:750;font-variant-numeric:tabular-nums}
+#stats span{display:flex;gap:5px;align-items:center;white-space:nowrap}svg{width:22px;height:22px;vertical-align:middle;flex-shrink:0}
+#tools,.close{width:40px;height:40px;box-shadow:none;background:#22435a}
+#goal{background:var(--ice);color:var(--ink);padding:10px 14px;text-align:left;gap:12px;min-height:62px}
+#badge{background:var(--orange);color:white;border-radius:13px;width:38px;height:38px;display:grid;place-items:center;flex-shrink:0}
+small{display:block;font-size:10px;letter-spacing:1.55px;font-weight:800;text-transform:uppercase}
+#objective{font-size:clamp(14px,4vw,17px);font-weight:800}#goal small{color:#486577;margin-bottom:2px}
+#status{padding:12px 16px;gap:14px;text-align:left;background:#10283df7;min-height:54px;font-size:14px}
+#status svg{color:var(--mint);width:29px;height:29px}#status small{color:var(--mint)}
+nav{padding:6px;gap:3px;pointer-events:auto}nav button{flex:1;padding:8px 0 6px;font-size:12px;border-radius:15px}
+nav svg{display:block;margin:auto auto 4px;width:25px;height:25px}nav button:hover,.row:hover,nav .active{background:#28506a}
+.sheet{max-height:calc(100dvh - 270px);overflow:auto;padding:13px;animation:open .18s ease-out}
+@keyframes open{from{transform:translateY(12px);opacity:.2}}
+.heading{justify-content:space-between;font-size:19px;padding:0 2px 8px 5px}
+.close{border-radius:50%;font-size:22px}
+.row{width:100%;border-radius:13px;background:#1f4259;text-align:left;padding:11px 13px;min-height:48px;justify-content:space-between}
+.row+.row{margin-top:7px}.row b{font-size:14px}.row em,.hint{display:block;font-size:12px;font-style:normal;color:#bbe0ea;font-weight:550;margin-top:3px}
+.hint{margin:2px 6px 12px}.row.hot{color:var(--ink);background:var(--mint)}.hot em{color:#23504c}.row.warn{color:#ffb08d}
+.row:disabled{opacity:.73;cursor:default}.controls button{flex:1}
+#toast{position:absolute;top:calc(137px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-radius:12px;width:max-content;max-width:94%;text-align:center;background:var(--gold);color:var(--ink);padding:9px 14px;font-size:13px}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:radial-gradient(ellipse at 30% 20%,#216275,#10283d 65%);z-index:5;padding:20px}
+#loading img{width:112px;border-radius:32px}h1{font-size:38px;margin:0;letter-spacing:-2px}h1 span{color:var(--orange)}
+#loading button{background:var(--mint);color:var(--ink);padding:14px 28px;border-radius:24px}
+[hidden]{display:none!important}
+@media(min-aspect-ratio: 1/1){main{max-width:none;padding:18px;align-items:flex-start}header,footer{width:min(380px,42vw)}footer{align-self:flex-end}.sheet{max-height:calc(100dvh - 144px)}#toast{top:12px;left:auto;right:12px;transform:none;max-width:40vw}}
+@media(max-height:520px){main{padding:8px 12px;flex-direction:row;align-items:flex-start}header,footer{width:42vw}.sheet{max-height:calc(100dvh - 100px)}#status{display:none}#toast{top:auto;bottom:12px;left:8px;right:auto}nav button{font-size:10px}}
+</style></head>
+<body><canvas id="sea" aria-label="Skarvik island. Drag to move, pinch to zoom and twist to rotate."></canvas>
+<main><header><div class="bar"><button id="stats" aria-label="Agency finances"></button><button id="tools" aria-label="Settings and saves"></button></div>
+<button id="goal"><span id="badge"></span><span style="flex:1"><small>SpaceHunt &nbsp; / &nbsp; Skarvik</small><span id="objective"></span></span><span style="font-size:24px">›</span></button></header>
+<footer><button id="status"></button><section class="sheet" hidden></section><nav></nav></footer>
+<div id="toast" role="status" hidden></div></main>
+<input type="file" id="restore" accept="application/json,.json" hidden>
+<div id="loading"><img src="icon.png" alt=""><h1>Space<span>Hunt</span></h1><small>Swedish archipelago · Skarvik</small><p id="message">Opening the research station…</p></div>
+<script src="game.js" defer></script></body></html>
